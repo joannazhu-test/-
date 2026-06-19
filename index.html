@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKU Lecture Hub | 北大讲座信息聚合平台</title>
+    <meta name="description" content="北京大学讲座信息聚合平台 — 一站式浏览全校学术讲座">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📐</text></svg>">
+</head>
+<body>
+
+<!-- ========== 顶部导航栏 ========== -->
+<header class="header" id="header">
+    <div class="header-inner">
+        <div class="logo" onclick="resetAll()">
+            <span class="logo-icon">📐</span>
+            <span class="logo-text">PKU <span class="logo-accent">Lecture Hub</span></span>
+        </div>
+        <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input type="text" id="searchInput" placeholder="搜索讲座标题、主讲人、内容关键词..." autocomplete="off">
+        </div>
+    </div>
+</header>
+
+<!-- ========== 主内容区 ========== -->
+<main class="container">
+
+    <!-- Banner -->
+    <section class="hero">
+        <div class="hero-banner">
+            <div class="hero-wordcloud" id="heroWordcloud"></div>
+            <div class="hero-overlay">
+                <h2 class="hero-title">在燕园，每一次聆听都是思想的远行</h2>
+                <div class="hero-divider"></div>
+                <p class="hero-subtitle">聚合全校学术讲座，发现属于你的思想盛宴</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab 切换栏 -->
+    <nav class="tabs">
+        <button class="tab active" data-type="all">全部 <span class="tab-count" id="countAll">0</span></button>
+        <button class="tab" data-type="预告">预告 <span class="tab-count" id="countUpcoming">0</span></button>
+        <button class="tab" data-type="回顾">回顾 <span class="tab-count" id="countPast">0</span></button>
+    </nav>
+
+    <!-- 筛选栏 -->
+    <section class="filters">
+        <div class="filter-group">
+            <label class="filter-label">学科</label>
+            <select id="filterCategory" class="filter-select">
+                <option value="">全部学科</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">来源</label>
+            <select id="filterSource" class="filter-select">
+                <option value="">全部来源</option>
+            </select>
+        </div>
+        <div class="filter-group">
+            <label class="filter-label">日期</label>
+            <div class="date-pills">
+                <button class="date-pill active" data-range="all">全部</button>
+                <button class="date-pill" data-range="week">近一周</button>
+                <button class="date-pill" data-range="month">近一月</button>
+                <button class="date-pill" data-range="quarter">近三月</button>
+                <button class="date-pill" data-range="semester">本学期</button>
+            </div>
+        </div>
+        <button class="reset-btn" id="resetBtn" title="重置所有筛选">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16">
+                <path d="M3 12a9 9 0 1 0 9-9"/><path d="M3 4v5h5"/>
+            </svg>
+            重置
+        </button>
+    </section>
+
+    <!-- 结果计数 -->
+    <div class="result-bar">
+        <span id="resultCount">加载中...</span>
+    </div>
+
+    <!-- 讲座卡片列表 -->
+    <div class="card-grid" id="cardGrid">
+        <!-- 卡片由 JS 动态生成 -->
+    </div>
+
+    <!-- 空状态 -->
+    <div class="empty-state" id="emptyState" style="display:none;">
+        <div class="empty-icon">🔍</div>
+        <p class="empty-title">没有找到匹配的讲座</p>
+        <p class="empty-hint">试试调整筛选条件或搜索关键词</p>
+    </div>
+
+</main>
+
+<!-- ========== 详情弹窗 ========== -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-card">
+        <button class="modal-close" id="modalClose" title="关闭">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <div class="modal-body" id="modalBody">
+            <!-- 弹窗内容由 JS 动态生成 -->
+        </div>
+    </div>
+</div>
+
+<!-- ========== 回到顶部按钮 ========== -->
+<button class="back-to-top" id="backToTop" title="回到顶部">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20">
+        <path d="M18 15l-6-6-6 6"/>
+    </svg>
+</button>
+
+<!-- ========== 页脚 ========== -->
+<footer class="footer">
+    <p>PKU Lecture Hub · 数据来源：北京大学各院系官网 · 仅供学习交流</p>
+</footer>
+
+<!-- 先加载数据，再加载逻辑 -->
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+<!-- ========== 燕园讲座助手 Chat SDK ========== -->
+<script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.20/libs/cn/index.js"></script>
+<script>
+new CozeWebSDK.WebChatClient({
+  config: {
+    bot_id: '7653043448097865768',
+  },
+  componentProps: {
+    title: '燕园讲座助手',
+  },
+  auth: {
+    type: 'token',
+    token: 'sat_F7JSyV0oC9xnzdaiLF3kNazU8PEx3DrLrvxDgvhOcVe98j01NAGAv9wns0cLy6JS',
+    onRefreshToken: function () {
+      return 'sat_F7JSyV0oC9xnzdaiLF3kNazU8PEx3DrLrvxDgvhOcVe98j01NAGAv9wns0cLy6JS';
+    }
+  }
+});
+</script>
+</body>
+</html>
